@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Tamu Digital — BPS Kabupaten Kuantan Singingi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-theme.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .bg-primary-gradient {
+      background: linear-gradient(115deg, #B95635 0%, #D47752 50%, #E9A078 100%);
+    }
+    .bg-button-gradient {
+      background: linear-gradient(115deg, #9B441F 0%, #B95635 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- STICKY HEADER (Shared Public Shell) -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/60">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-3 group">
+        <img src="../assets/img/logo-bps.jpg" alt="Logo BPS Kabupaten Kuantan Singingi" class="w-10 h-10 rounded-md object-contain bg-white border border-outline-variant/60 p-1 shrink-0 shadow-sm">
+        <div>
+          <p class="font-title text-title-md text-on-surface tracking-tight uppercase leading-tight">
+            BPS KABUPATEN KUANTAN SINGINGI
+          </p>
+          <p class="font-label text-label-md text-on-surface-variant">
+            Badan Pusat Statistik Kabupaten Kuantan Singingi
+          </p>
+        </div>
+      </a>
+
+      <div id="header-logo-bar" class="flex items-center gap-2.5 sm:gap-3" aria-label="Area Logo Resmi">
+        <div class="h-10 px-3 rounded-md bg-surface-container border border-dashed border-outline flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-bps-blue shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm text-on-surface whitespace-nowrap">Logo Resmi BPS</span>
+        </div>
+        <div class="h-10 px-3 rounded-md bg-surface-container-low border border-dashed border-light-terracotta flex items-center gap-2">
+          <i data-lucide="award" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm text-on-primary-container whitespace-nowrap">Sensus Ekonomi 2026</span>
+        </div>
+        <div class="hidden sm:flex h-10 px-3 rounded-md bg-surface-container border border-dashed border-outline items-center gap-2">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm text-on-surface-variant whitespace-nowrap">Logo Program</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1">
+        <a href="../beranda/Beranda.html" class="px-3.5 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change">Beranda</a>
+        <a href="../layanan/Layanan.html" class="px-3.5 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change">Layanan</a>
+        <a href="../kontak/Kontak.html" class="px-3.5 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change">Kontak</a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-lg">Menu</span>
+      </button>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <a href="../admin/index.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-primary-terracotta transition-colors duration-state-change shadow-sm">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="font-label text-label-lg uppercase">LOGIN ADMIN</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-outline-variant bg-surface px-4 py-3">
+      <nav class="flex flex-col gap-1" aria-label="Navigasi Seluler">
+        <a href="../beranda/Beranda.html" class="px-3 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg">Beranda</a>
+        <a href="../layanan/Layanan.html" class="px-3 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg">Layanan</a>
+        <a href="../kontak/Kontak.html" class="px-3 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg">Kontak</a>
+        <a href="../admin/index.html" class="px-3 py-2 rounded-md text-primary hover:bg-surface-container-low font-label text-label-lg">Dashboard Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 py-10 lg:py-14">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-label-md text-on-surface-variant">
+        <a href="../beranda/Beranda.html" class="hover:text-primary inline-flex items-center gap-1">
+          <i data-lucide="home" class="w-3.5 h-3.5" aria-hidden="true"></i> Beranda
+        </a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        <span class="text-on-surface font-semibold">Buku Tamu Digital</span>
+      </nav>
+
+      <!-- Form Card -->
+      <section id="guestbook-form-card" class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+        <div class="bg-primary-gradient px-6 sm:px-8 py-7 text-on-primary">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-md bg-surface/15 border border-surface/25 flex items-center justify-center">
+              <i data-lucide="book-open-check" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <h1 class="font-headline text-headline-md sm:text-headline-lg uppercase tracking-tight">
+              BUKU TAMU DIGITAL
+            </h1>
+          </div>
+          <p class="text-body-md text-warm-cream">
+            Silakan lengkapi formulir berikut untuk mencatat kunjungan Anda di BPS Kabupaten Kuantan Singingi.
+          </p>
+        </div>
+
+        <form id="guestbook-form" class="p-6 sm:p-8 flex flex-col gap-6" novalidate>
+          <!-- Auto Date & Time Banner -->
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg bg-surface-container-low border border-light-terracotta">
+            <div class="flex items-center gap-2 text-on-primary-container">
+              <i data-lucide="calendar-clock" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span class="font-label text-label-md">Waktu Kunjungan Otomatis (Asia/Jakarta)</span>
+            </div>
+            <span id="auto-datetime" class="font-label text-label-lg text-primary tabular-nums">
+              —
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- 1. Nama Lengkap -->
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-lg text-on-surface">Nama Lengkap <span class="text-error">*</span></span>
+              <input id="gb-nama" type="text" required maxlength="120" placeholder="Masukkan nama lengkap Anda" class="w-full rounded-md border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+
+            <!-- 2. Jenis Kelamin -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Jenis Kelamin <span class="text-error">*</span></span>
+              <select id="gb-gender" required class="w-full rounded-md border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <option value="">Pilih jenis kelamin</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </label>
+
+            <!-- 3. Instansi / Organisasi -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Instansi / Organisasi <span class="text-error">*</span></span>
+              <input id="gb-instansi" type="text" required maxlength="140" placeholder="Contoh: Bappeda / Universitas / Umum" class="w-full rounded-md border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+
+            <!-- 4. Nomor HP -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Nomor HP / WhatsApp <span class="text-error">*</span></span>
+              <div class="relative flex items-center">
+                <span class="absolute left-3.5 text-on-surface-variant pointer-events-none"><i data-lucide="phone" class="w-4 h-4"></i></span>
+                <input id="gb-hp" type="tel" inputmode="numeric" required maxlength="25" placeholder="08xxxxxxxxxx" class="w-full rounded-md border border-outline-variant bg-surface pl-10 pr-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </div>
+            </label>
+
+            <!-- 5. Email -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Email <span class="text-error">*</span></span>
+              <div class="relative flex items-center">
+                <span class="absolute left-3.5 text-on-surface-variant pointer-events-none"><i data-lucide="mail" class="w-4 h-4"></i></span>
+                <input id="gb-email" type="email" required maxlength="150" placeholder="nama@instansi.go.id" class="w-full rounded-md border border-outline-variant bg-surface pl-10 pr-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </div>
+            </label>
+
+            <!-- 6. Alamat (Opsional) -->
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-lg text-on-surface">Alamat <span class="text-on-surface-variant font-normal">(Opsional)</span></span>
+              <input id="gb-alamat" type="text" maxlength="300" placeholder="Alamat tempat tinggal atau kantor" class="w-full rounded-md border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+
+            <!-- 7. Tujuan Kunjungan -->
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-lg text-on-surface">Tujuan Kunjungan <span class="text-error">*</span></span>
+              <select id="gb-tujuan" required class="w-full rounded-md border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <option value="">Pilih tujuan kunjungan</option>
+                <option value="Konsultasi Statistik">Konsultasi Statistik</option>
+                <option value="Permintaan Data">Permintaan Data</option>
+                <option value="Koordinasi">Koordinasi</option>
+                <option value="Kunjungan Kerja">Kunjungan Kerja</option>
+                <option value="Keperluan Administrasi">Keperluan Administrasi</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </label>
+
+            <!-- 8. Keperluan atau Keterangan -->
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-lg text-on-surface">Keperluan atau Keterangan <span class="text-error">*</span></span>
+              <textarea id="gb-keterangan" rows="3" required maxlength="600" placeholder="Jelaskan secara singkat data atau layanan yang Anda butuhkan..." class="w-full rounded-md border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+            </label>
+
+            <!-- 9. Tanda Tangan Digital (TTD) -->
+            <div class="flex flex-col gap-2 sm:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-label text-label-lg text-on-surface flex items-center gap-1.5">
+                  <i data-lucide="pen-tool" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                  Tanda Tangan Digital <span class="text-error">*</span>
+                </span>
+                <div class="flex items-center gap-2">
+                  <button id="gb-sig-undo" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors disabled:opacity-45">
+                    <i data-lucide="undo-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Ulangi</span>
+                  </button>
+                  <button id="gb-sig-clear" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-outline-variant bg-surface text-error hover:bg-error-container font-label text-label-md transition-colors">
+                    <i data-lucide="eraser" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Hapus</span>
+                  </button>
+                </div>
+              </div>
+              <div id="gb-signature-wrapper" class="relative rounded-lg border-2 border-dashed border-outline-variant bg-white overflow-hidden transition-colors focus-within:border-primary">
+                <canvas id="gb-signature-canvas" class="w-full h-44 block cursor-crosshair touch-none" aria-label="Area tanda tangan digital pengunjung"></canvas>
+                <div id="gb-signature-placeholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-on-surface-variant px-4 text-center">
+                  <i data-lucide="signature" class="w-6 h-6 text-primary/60" aria-hidden="true"></i>
+                  <span class="text-body-sm">Tanda tangani di area ini menggunakan mouse, touchpad, atau layar sentuh</span>
+                </div>
+                <div class="pointer-events-none absolute left-6 right-6 bottom-5 border-b border-outline-variant/60"></div>
+              </div>
+              <p id="gb-signature-hint" class="font-label text-label-sm text-on-surface-variant">Tanda tangan disimpan sebagai bukti kehadiran resmi pada Pelayanan Statistik Terpadu.</p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-outline-variant">
+            <p class="font-label text-label-md text-on-surface-variant">
+              Data kunjungan tercatat aman dalam sistem Pelayanan Statistik Terpadu.
+            </p>
+            <button id="gb-submit-btn" type="submit" class="w-full sm:w-auto shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 px-7 py-3 rounded-md bg-button-gradient text-on-primary hover:opacity-95 transition-opacity shadow-sm disabled:opacity-60">
+              <i data-lucide="send" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span id="gb-submit-text" class="font-label text-label-lg uppercase">KIRIM DATA KUNJUNGAN</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Success Notification Card (Hidden until submit) -->
+      <section id="guestbook-success" class="hidden bg-surface rounded-xl border border-outline-variant shadow-sm p-8 text-center flex-col items-center gap-5">
+        <div class="w-16 h-16 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-8 h-8" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface">Terima Kasih atas Kunjungan Anda!</h2>
+          <p class="text-body-md text-on-surface-variant mt-1">
+            Data kunjungan Anda telah berhasil dicatat di Buku Tamu Digital BPS Kabupaten Kuantan Singingi.
+          </p>
+        </div>
+
+        <div class="w-full max-w-md bg-surface-container-low border border-light-terracotta rounded-lg p-5 text-left flex flex-col gap-2.5">
+          <div class="flex items-center justify-between border-b border-light-terracotta pb-2">
+            <span class="font-label text-label-md text-on-primary-container">Nomor Registrasi Kunjungan</span>
+            <span id="res-reg-no" class="font-headline text-title-md text-primary tabular-nums">—</span>
+          </div>
+          <div class="flex justify-between text-body-md"><span class="text-on-surface-variant">Nama:</span><span id="res-nama" class="font-semibold text-on-surface">—</span></div>
+          <div class="flex justify-between text-body-md"><span class="text-on-surface-variant">Instansi:</span><span id="res-instansi" class="font-semibold text-on-surface">—</span></div>
+          <div class="flex justify-between text-body-md"><span class="text-on-surface-variant">Tujuan:</span><span id="res-tujuan" class="font-semibold text-on-surface">—</span></div>
+          <div class="flex justify-between text-body-md"><span class="text-on-surface-variant">Waktu:</span><span id="res-waktu" class="font-semibold text-on-surface tabular-nums">—</span></div>
+          <div class="flex justify-between text-body-md"><span class="text-on-surface-variant">Tanda Tangan:</span><span class="font-semibold text-success">Tercatat &amp; tersimpan aman</span></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="btn-new-entry" type="button" class="px-5 py-2.5 rounded-md border border-outline-variant text-primary hover:bg-surface-container-low font-label text-label-lg">
+            Isi Kunjungan Baru
+          </button>
+          <a href="../beranda/Beranda.html" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-terracotta font-label text-label-lg">
+            <i data-lucide="home" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Kembali ke Beranda</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="kontak-footer" class="bg-primary text-on-primary pt-12 pb-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-label-md text-warm-cream">
+      <p id="shell-footer-note">© 2026 Badan Pusat Statistik Kabupaten Kuantan Singingi.</p>
+      <a href="../beranda/Beranda.html" class="hover:underline">Kembali ke Beranda Portal</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/config.js?v=20261209"></script>
+  <script src="../assets/js/api.js?v=20261209"></script>
+  <script src="../assets/js/shared-shell.js?v=20261209"></script>
+  <script src="../assets/js/buku-tamu.js?v=20261209"></script>
+</body>
+</html>

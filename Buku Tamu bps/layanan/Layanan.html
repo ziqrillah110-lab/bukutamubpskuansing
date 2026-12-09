@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan — BPS Kabupaten Kuantan Singingi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-theme.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>.bg-primary-gradient{background:linear-gradient(115deg,#B95635 0%,#D47752 50%,#E9A078 100%);}</style>
+</head>
+<body data-public-page="layanan" class="bg-surface-container text-on-surface font-body antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/60">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-3">
+        <img src="../assets/img/logo-bps.jpg" alt="Logo BPS Kabupaten Kuantan Singingi" class="w-10 h-10 rounded-md object-contain bg-white border border-outline-variant/60 p-1 shrink-0 shadow-sm">
+        <div><p class="font-title text-title-md uppercase leading-tight">BPS KABUPATEN KUANTAN SINGINGI</p><p class="font-label text-label-md text-on-surface-variant">Badan Pusat Statistik Kabupaten Kuantan Singingi</p></div>
+      </a>
+      <div id="header-logo-bar" class="flex items-center gap-2.5">
+        <div class="h-10 px-3 rounded-md bg-surface-container border border-dashed border-outline flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-bps-blue"></i><span class="font-label text-label-sm">Logo Resmi BPS</span></div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="../beranda/Beranda.html" class="px-3.5 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg">Beranda</a>
+        <a href="Layanan.html" aria-current="page" class="px-3.5 py-2 rounded-md bg-surface-container-low text-on-primary-container font-label text-label-lg">Layanan</a>
+        <a href="../kontak/Kontak.html" class="px-3.5 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg">Kontak</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded-md border border-outline-variant"><i data-lucide="menu" class="w-5 h-5"></i><span class="font-label text-label-lg">Menu</span></button>
+      <div class="flex items-center gap-3 ml-auto">
+        <a href="../admin/index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-primary-terracotta font-label text-label-lg uppercase"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>LOGIN ADMIN</span></a>
+      </div>
+    </div>
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-outline-variant bg-surface px-4 py-3">
+      <nav class="flex flex-col gap-1">
+        <a href="../beranda/Beranda.html" class="px-3 py-2 rounded-md font-label text-label-lg">Beranda</a>
+        <a href="Layanan.html" class="px-3 py-2 rounded-md bg-surface-container-low text-on-primary-container font-label text-label-lg">Layanan</a>
+        <a href="../kontak/Kontak.html" class="px-3 py-2 rounded-md font-label text-label-lg">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="bg-primary-gradient text-on-primary py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="font-label text-label-md text-warm-cream uppercase">Standar Pelayanan Publik</p>
+        <h1 class="font-headline text-headline-lg mt-1">Layanan Statistik BPS Kabupaten Kuantan Singingi</h1>
+        <p class="text-body-lg text-warm-cream mt-2">Pelayanan Statistik Terpadu (PST), konsultasi statistik, permintaan data, dan rekomendasi kegiatan statistik.</p>
+      </div>
+    </section>
+
+    <section class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="services-detail-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-md bg-surface-container-low text-on-primary-container flex items-center justify-center"><i data-lucide="building" class="w-5 h-5"></i></div>
+            <h3 class="font-title text-title-lg">Pelayanan Statistik Terpadu (PST)</h3>
+            <p class="text-body-md text-on-surface-variant">Akses terpadu layanan data, perpustakaan statistik, dan informasi publik BPS Kabupaten Kuantan Singingi.</p>
+          </div>
+          <a href="../buku-tamu/BukuTamuDigital.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1 hover:underline">Daftar Kunjungan PST <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+        <article class="bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-md bg-surface-container-low text-on-primary-container flex items-center justify-center"><i data-lucide="message-square-text" class="w-5 h-5"></i></div>
+            <h3 class="font-title text-title-lg">Konsultasi Statistik</h3>
+            <p class="text-body-md text-on-surface-variant">Pendampingan metodologi, konsep definisi, dan interpretasi data untuk pemerintah daerah maupun akademisi.</p>
+          </div>
+          <a href="../buku-tamu/BukuTamuDigital.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1 hover:underline">Jadwalkan Konsultasi <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+        <article class="bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-md bg-surface-container-low text-on-primary-container flex items-center justify-center"><i data-lucide="file-spreadsheet" class="w-5 h-5"></i></div>
+            <h3 class="font-title text-title-lg">Permintaan Data</h3>
+            <p class="text-body-md text-on-surface-variant">Pengajuan permintaan tabel statistik maupun data mikro sesuai ketentuan peraturan perundang-undangan.</p>
+          </div>
+          <a href="../buku-tamu/BukuTamuDigital.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1 hover:underline">Ajukan Permintaan Data <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+        <article class="bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-md bg-surface-container-low text-on-primary-container flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+            <h3 class="font-title text-title-lg">Rekomendasi Kegiatan Statistik</h3>
+            <p class="text-body-md text-on-surface-variant">Layanan rekomendasi penyelenggaraan survei sektoral oleh instansi pemerintah daerah (Romantik).</p>
+          </div>
+          <a href="../buku-tamu/BukuTamuDigital.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1 hover:underline">Konsultasi Rekomendasi <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+        <article class="bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-md bg-surface-container-low text-on-primary-container flex items-center justify-center"><i data-lucide="info" class="w-5 h-5"></i></div>
+            <h3 class="font-title text-title-lg">Informasi Pelayanan Publik</h3>
+            <p class="text-body-md text-on-surface-variant">Standar pelayanan, maklumat layanan, jadwal operasional (<span id="shell-jam-layanan">Senin–Jumat, 08.00–15.30 WIB</span>), serta pengaduan layanan.</p>
+          </div>
+          <a href="../kontak/Kontak.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1 hover:underline">Hubungi Kantor <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-primary text-on-primary py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between gap-4 text-label-md text-warm-cream">
+      <p id="shell-footer-note">© 2026 Badan Pusat Statistik Kabupaten Kuantan Singingi.</p>
+      <a href="../beranda/Beranda.html" class="hover:underline">Kembali ke Beranda</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/shared-shell.js"></script>
+  <script src="../assets/js/public-pages.js"></script>
+</body>
+</html>

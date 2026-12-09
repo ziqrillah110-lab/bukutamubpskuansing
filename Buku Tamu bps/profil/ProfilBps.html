@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil BPS — BPS Kabupaten Kuantan Singingi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-theme.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>.bg-primary-gradient{background:linear-gradient(115deg,#B95635 0%,#D47752 50%,#E9A078 100%);}</style>
+</head>
+<body data-public-page="profil" class="bg-surface-container text-on-surface font-body antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/60">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-3">
+        <img src="../assets/img/logo-bps.jpg" alt="Logo BPS Kabupaten Kuantan Singingi" class="w-10 h-10 rounded-md object-contain bg-white border border-outline-variant/60 p-1 shrink-0 shadow-sm">
+        <div><p class="font-title text-title-md uppercase leading-tight">BPS KABUPATEN KUANTAN SINGINGI</p><p class="font-label text-label-md text-on-surface-variant">Badan Pusat Statistik Kabupaten Kuantan Singingi</p></div>
+      </a>
+      <div id="header-logo-bar" class="flex items-center gap-2.5">
+        <div class="h-10 px-3 rounded-md bg-surface-container border border-dashed border-outline flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-bps-blue"></i><span class="font-label text-label-sm">Logo Resmi BPS</span></div>
+        <div class="h-10 px-3 rounded-md bg-surface-container-low border border-dashed border-light-terracotta flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-primary"></i><span class="font-label text-label-sm text-on-primary-container">Sensus Ekonomi 2026</span></div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="../beranda/Beranda.html" class="px-3.5 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg">Beranda</a>
+        <a href="../layanan/Layanan.html" class="px-3.5 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg">Layanan</a>
+        <a href="../kontak/Kontak.html" class="px-3.5 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg">Kontak</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded-md border border-outline-variant"><i data-lucide="menu" class="w-5 h-5"></i><span class="font-label text-label-lg">Menu</span></button>
+      <div class="flex items-center gap-3 ml-auto">
+        <a href="../admin/index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-primary-terracotta font-label text-label-lg uppercase"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>LOGIN ADMIN</span></a>
+      </div>
+    </div>
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-outline-variant bg-surface px-4 py-3">
+      <nav class="flex flex-col gap-1">
+        <a href="../beranda/Beranda.html" class="px-3 py-2 rounded-md font-label text-label-lg">Beranda</a>
+        <a href="../layanan/Layanan.html" class="px-3 py-2 rounded-md font-label text-label-lg">Layanan</a>
+        <a href="../kontak/Kontak.html" class="px-3 py-2 rounded-md font-label text-label-lg">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="bg-primary-gradient text-on-primary py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="font-label text-label-md text-warm-cream uppercase tracking-wider">Profil Instansi</p>
+        <h1 class="font-headline text-headline-lg mt-1">BPS Kabupaten Kuantan Singingi</h1>
+        <p class="text-body-lg text-warm-cream mt-2 max-w-2xl">Sejarah, visi misi, tugas dan fungsi, struktur organisasi, serta profil pegawai dan dokumentasi kantor.</p>
+      </div>
+    </section>
+
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+      <!-- Sejarah & Foto Kantor -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 bg-surface rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+          <div class="h-72 bg-surface-container-low flex items-center justify-center relative">
+            <img id="prof-office-img" src="" alt="Foto Kantor BPS Kuantan Singingi" class="hidden w-full h-full object-cover">
+            <div class="text-center p-6 text-on-primary-container"><i data-lucide="building-2" class="w-12 h-12 mx-auto text-primary mb-2"></i><p class="font-label text-label-md">Foto Kantor BPS Kabupaten Kuantan Singingi</p></div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 bg-surface rounded-xl border border-outline-variant p-6 sm:p-8 shadow-sm">
+          <h2 class="font-headline text-headline-md text-on-surface mb-3">Sejarah BPS Kabupaten Kuantan Singingi</h2>
+          <p id="prof-sejarah" class="text-body-lg text-on-surface-variant whitespace-pre-line">[Sejarah BPS Kabupaten Kuantan Singingi — kelola melalui Dashboard Admin]</p>
+        </div>
+      </div>
+
+      <!-- Visi & Misi + Tugas & Fungsi -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-surface rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-primary">Visi &amp; Misi</h2>
+          <div><h3 class="font-title text-title-md text-on-surface">Visi</h3><p id="prof-visi" class="text-body-md text-on-surface-variant mt-1 whitespace-pre-line">[Visi resmi instansi — kelola melalui Dashboard Admin]</p></div>
+          <div><h3 class="font-title text-title-md text-on-surface">Misi</h3><p id="prof-misi" class="text-body-md text-on-surface-variant mt-1 whitespace-pre-line">[Misi resmi instansi — kelola melalui Dashboard Admin]</p></div>
+        </div>
+        <div class="bg-surface rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-primary">Tugas &amp; Fungsi</h2>
+          <div><h3 class="font-title text-title-md text-on-surface">Tugas Pokok</h3><p id="prof-tugas" class="text-body-md text-on-surface-variant mt-1 whitespace-pre-line">[Tugas pokok BPS Kabupaten — kelola melalui Dashboard Admin]</p></div>
+          <div><h3 class="font-title text-title-md text-on-surface">Fungsi Utama</h3><p id="prof-fungsi" class="text-body-md text-on-surface-variant mt-1 whitespace-pre-line">[Fungsi utama BPS Kabupaten — kelola melalui Dashboard Admin]</p></div>
+        </div>
+      </div>
+
+      <!-- Struktur Organisasi -->
+      <div class="bg-surface rounded-xl border border-outline-variant p-6 sm:p-8 shadow-sm">
+        <h2 class="font-headline text-headline-md text-on-surface mb-3">Struktur Organisasi</h2>
+        <p id="prof-struktur" class="text-body-md text-on-surface-variant whitespace-pre-line">[Struktur organisasi BPS Kabupaten Kuantan Singingi — kelola melalui Dashboard Admin]</p>
+      </div>
+
+      <!-- Profil Pimpinan & Pegawai -->
+      <div>
+        <h2 class="font-headline text-headline-md text-on-surface mb-4">Profil Pimpinan &amp; Pegawai</h2>
+        <div id="prof-pegawai-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="sm:col-span-2 lg:col-span-4 bg-surface rounded-lg border border-dashed border-outline p-8 text-center text-body-md text-on-surface-variant">Profil pimpinan &amp; pegawai dapat ditambahkan oleh Admin melalui menu Profil BPS.</div>
+        </div>
+      </div>
+
+      <!-- Dokumentasi Kantor -->
+      <div>
+        <h2 class="font-headline text-headline-md text-on-surface mb-4">Dokumentasi Kantor</h2>
+        <div id="prof-dokumentasi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="sm:col-span-2 lg:col-span-3 bg-surface rounded-lg border border-dashed border-outline p-8 text-center text-body-md text-on-surface-variant">Dokumentasi kantor diambil dari Galeri yang diunggah Admin.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-primary text-on-primary py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between gap-4 text-label-md text-warm-cream">
+      <p id="shell-footer-note">© 2026 Badan Pusat Statistik Kabupaten Kuantan Singingi.</p>
+      <a href="../beranda/Beranda.html" class="hover:underline">Kembali ke Beranda</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/shared-shell.js"></script>
+  <script src="../assets/js/public-pages.js"></script>
+</body>
+</html>

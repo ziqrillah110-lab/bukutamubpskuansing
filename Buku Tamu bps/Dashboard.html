@@ -1,0 +1,814 @@
+<section id="dashboardSection" class="admin-layout hidden">
+  <!-- Sidebar -->
+  <aside id="adminSidebar" class="admin-sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">
+        <?!= include('BpsLogo'); ?>
+      </div>
+      <div>
+        <div class="sidebar-brand-title">BUKU TAMU DIGITAL</div>
+        <div class="sidebar-brand-sub">BPS Kab. Kuantan Singingi</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu Administrator">
+      <button type="button" class="nav-item active" data-view="overview">
+        <i data-lucide="layout-dashboard" width="18" height="18"></i>
+        <span>Ringkasan &amp; Grafik</span>
+      </button>
+      <button type="button" class="nav-item" data-view="visitors">
+        <i data-lucide="users" width="18" height="18"></i>
+        <span>Data Pengunjung</span>
+      </button>
+      <button type="button" class="nav-item" data-view="recap">
+        <i data-lucide="calendar-range" width="18" height="18"></i>
+        <span>Rekap Bulanan</span>
+      </button>
+      <button type="button" class="nav-item" data-view="qrcode">
+        <i data-lucide="qr-code" width="18" height="18"></i>
+        <span>QR Code Buku Tamu</span>
+      </button>
+      <button type="button" class="nav-item" data-view="gallery">
+        <i data-lucide="images" width="18" height="18"></i>
+        <span>Galeri &amp; Foto Beranda</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a id="openVisitorFormLink" href="?" target="_blank" rel="noopener" class="nav-item" style="text-decoration: none; margin-bottom: 6px;">
+        <i data-lucide="external-link" width="18" height="18"></i>
+        <span>Buka Beranda &amp; Form</span>
+      </a>
+      <button type="button" id="sidebarLogoutBtn" class="nav-item" style="color: #B91C1C;">
+        <i data-lucide="log-out" width="18" height="18"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka Menu">
+          <i data-lucide="menu" width="20" height="20"></i>
+        </button>
+        <div>
+          <h1 id="topbarTitle" class="topbar-title">Ringkasan &amp; Grafik</h1>
+          <div style="font-size: 0.76rem; color: var(--gray-text);">BADAN PUSAT STATISTIK KABUPATEN KUANTAN SINGINGI</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="admin-user-pill">
+          <i data-lucide="shield-check" width="14" height="14"></i>
+          <span id="adminUsernameLabel">Administrator</span>
+        </span>
+        <button type="button" id="globalRefreshBtn" class="btn btn-outline btn-sm">
+          <i data-lucide="refresh-cw" width="14" height="14"></i>
+          <span>Refresh</span>
+        </button>
+        <button type="button" id="topbarLogoutBtn" class="btn btn-soft-orange btn-sm">
+          <i data-lucide="log-out" width="14" height="14"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <!-- ==================== VIEW 1: OVERVIEW & CHARTS ==================== -->
+      <div id="view-overview" class="admin-view">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Pengunjung</div>
+              <div class="stat-value" id="statTotalVisitors">0</div>
+              <div class="stat-sub">Seluruh kunjungan tercatat</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="users" width="22" height="22"></i></div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Pengunjung Hari Ini</div>
+              <div class="stat-value" id="statTodayVisitors">0</div>
+              <div class="stat-sub" id="statTodayDateSub">Zona Asia/Jakarta</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="calendar-check" width="22" height="22"></i></div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Pengunjung Bulan Ini</div>
+              <div class="stat-value" id="statMonthVisitors">0</div>
+              <div class="stat-sub" id="statMonthLabelSub">Bulan berjalan</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="calendar-days" width="22" height="22"></i></div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Kunjungan Supervisi</div>
+              <div class="stat-value" id="statSupervisi">0</div>
+              <div class="stat-sub">Kategori Supervisi</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="clipboard-check" width="22" height="22"></i></div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Kunjungan Konsultasi</div>
+              <div class="stat-value" id="statKonsultasi">0</div>
+              <div class="stat-sub">Kategori Konsultasi</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="message-square-text" width="22" height="22"></i></div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Kunjungan Lainnya</div>
+              <div class="stat-value" id="statLainnya">0</div>
+              <div class="stat-sub" id="statLainnyaSub">Dokumen, Wilkerstat, Pengolahan &amp; Lainnya</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="layers" width="22" height="22"></i></div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-grid">
+          <div class="panel-card" style="margin-bottom: 0;">
+            <div class="panel-header">
+              <div class="panel-title">
+                <i data-lucide="bar-chart-3" width="18" height="18" style="color: var(--orange-primary);"></i>
+                <span>Jumlah Pengunjung per Bulan</span>
+              </div>
+              <select id="chartYearSelect" class="form-control" style="width: auto; padding: 6px 12px; font-size: 0.84rem;"></select>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-bottom: 0;">
+            <div class="panel-header">
+              <div class="panel-title">
+                <i data-lucide="pie-chart" width="18" height="18" style="color: var(--orange-primary);"></i>
+                <span>Diagram Maksud dan Tujuan Kunjungan</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box"><canvas id="purposeChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid" style="margin-top: 20px;">
+          <div class="panel-card" style="margin-bottom: 0;">
+            <div class="panel-header">
+              <div class="panel-title">
+                <i data-lucide="trending-up" width="18" height="18" style="color: var(--orange-primary);"></i>
+                <span>Statistik Kunjungan Harian (14 Hari Terakhir)</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box"><canvas id="dailyChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-bottom: 0;">
+            <div class="panel-header">
+              <div class="panel-title">
+                <i data-lucide="clock" width="18" height="18" style="color: var(--orange-primary);"></i>
+                <span>Daftar Pengunjung Terbaru</span>
+              </div>
+              <button type="button" class="btn btn-soft-orange btn-sm" id="viewAllVisitorsShortcut">Lihat Semua</button>
+            </div>
+            <div class="panel-body" style="padding: 0;">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Tanggal</th>
+                      <th>Nama Lengkap</th>
+                      <th>Tujuan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentVisitorsBody">
+                    <tr><td colspan="4" style="text-align: center; color: var(--gray-text); padding: 24px;">Memuat data...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 2: DATA PENGUNJUNG ==================== -->
+      <div id="view-visitors" class="admin-view hidden">
+        <div class="panel-card">
+          <div class="panel-header no-print">
+            <div class="panel-title">
+              <i data-lucide="table-2" width="18" height="18" style="color: var(--orange-primary);"></i>
+              <span>Manajemen Data Buku Tamu Pengunjung</span>
+            </div>
+            <button type="button" id="refreshTableBtn" class="btn btn-soft-orange btn-sm">
+              <i data-lucide="refresh-cw" width="14" height="14"></i>
+              <span>Refresh Data</span>
+            </button>
+          </div>
+
+          <div class="panel-body">
+            <!-- Header khusus cetak laporan -->
+            <div class="print-report-header">
+              <div style="width: 56px; flex-shrink: 0;">
+                <?!= include('BpsLogo'); ?>
+              </div>
+              <div>
+                <div style="font-weight: 700; font-size: 1.05rem;">BADAN PUSAT STATISTIK KABUPATEN KUANTAN SINGINGI</div>
+                <div style="font-size: 0.92rem; color: #D96813; font-weight: 600;">LAPORAN DATA BUKU TAMU DIGITAL</div>
+                <div id="printReportFilterSummary" style="font-size: 0.8rem; color: #555555;"></div>
+              </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar no-print">
+              <div class="form-group">
+                <label class="form-label" for="filterSearch">Cari Nama / Instansi</label>
+                <input type="text" id="filterSearch" class="form-control" placeholder="Ketik nama pengunjung...">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="filterTanggal">Filter Tanggal</label>
+                <input type="date" id="filterTanggal" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="filterBulan">Filter Bulan</label>
+                <select id="filterBulan" class="form-control">
+                  <option value="">Semua Bulan</option>
+                  <option value="1">Januari</option>
+                  <option value="2">Februari</option>
+                  <option value="3">Maret</option>
+                  <option value="4">April</option>
+                  <option value="5">Mei</option>
+                  <option value="6">Juni</option>
+                  <option value="7">Juli</option>
+                  <option value="8">Agustus</option>
+                  <option value="9">September</option>
+                  <option value="10">Oktober</option>
+                  <option value="11">November</option>
+                  <option value="12">Desember</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="filterTahun">Filter Tahun</label>
+                <select id="filterTahun" class="form-control">
+                  <option value="">Semua Tahun</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="filterTujuan">Maksud &amp; Tujuan</label>
+                <select id="filterTujuan" class="form-control">
+                  <option value="">Semua Tujuan</option>
+                  <option value="Supervisi">Supervisi</option>
+                  <option value="Konsultasi">Konsultasi</option>
+                  <option value="Pengantaran Dokumen">Pengantaran Dokumen</option>
+                  <option value="Pengolahan">Pengolahan</option>
+                  <option value="Wilkerstat">Wilkerstat</option>
+                  <option value="Pembaruan Data">Pembaruan Data</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div>
+                <button type="button" id="resetFilterBtn" class="btn btn-outline">
+                  <i data-lucide="rotate-ccw" width="15" height="15"></i>
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Export Toolbar -->
+            <div class="export-toolbar no-print">
+              <div style="font-size: 0.85rem; color: var(--black); font-weight: 600;">
+                Menampilkan <span id="filteredCountBadge" style="color: var(--orange-dark);">0</span> data pengunjung
+                <span style="font-weight: 400; color: var(--gray-text);">(Unduhan mengikuti filter aktif)</span>
+              </div>
+              <div class="export-buttons">
+                <button type="button" id="exportExcelBtn" class="btn btn-outline btn-sm">
+                  <i data-lucide="file-spreadsheet" width="15" height="15" style="color: #166534;"></i>
+                  <span>Excel (.xlsx)</span>
+                </button>
+                <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">
+                  <i data-lucide="file-text" width="15" height="15" style="color: #D96813;"></i>
+                  <span>CSV</span>
+                </button>
+                <button type="button" id="exportPdfBtn" class="btn btn-outline btn-sm">
+                  <i data-lucide="file-down" width="15" height="15" style="color: #B91C1C;"></i>
+                  <span>PDF</span>
+                </button>
+                <button type="button" id="printReportBtn" class="btn btn-primary btn-sm">
+                  <i data-lucide="printer" width="15" height="15"></i>
+                  <span>Cetak Laporan</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+              <table class="data-table" id="visitorsDataTable">
+                <thead>
+                  <tr>
+                    <th>Nomor</th>
+                    <th>Hari / Tanggal</th>
+                    <th>Nama Lengkap</th>
+                    <th>Jabatan</th>
+                    <th>No. Telepon</th>
+                    <th>Alamat Email</th>
+                    <th>Alamat</th>
+                    <th>Maksud &amp; Tujuan</th>
+                    <th class="action-col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="visitorsTableBody">
+                  <tr>
+                    <td colspan="9" style="text-align: center; padding: 32px; color: var(--gray-text);">Memuat data pengunjung...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-bar no-print">
+              <div id="paginationInfo">Menampilkan 0 - 0 dari 0 data</div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <button type="button" id="prevPageBtn" class="btn btn-outline btn-sm">Sebelumnya</button>
+                <span id="pageIndicator" style="font-weight: 600;">Halaman 1</span>
+                <button type="button" id="nextPageBtn" class="btn btn-outline btn-sm">Berikutnya</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 3: REKAP BULANAN ==================== -->
+      <div id="view-recap" class="admin-view hidden">
+        <div class="panel-card">
+          <div class="panel-header no-print">
+            <div class="panel-title">
+              <i data-lucide="calendar-range" width="18" height="18" style="color: var(--orange-primary);"></i>
+              <span>Rekapitulasi Kunjungan Bulanan</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <select id="recapYearFilter" class="form-control" style="width: auto; padding: 6px 12px; font-size: 0.85rem;">
+                <option value="">Semua Tahun</option>
+              </select>
+              <button type="button" id="exportRecapExcelBtn" class="btn btn-outline btn-sm">
+                <i data-lucide="file-spreadsheet" width="14" height="14"></i>
+                <span>Excel</span>
+              </button>
+              <button type="button" id="exportRecapPdfBtn" class="btn btn-outline btn-sm">
+                <i data-lucide="file-down" width="14" height="14"></i>
+                <span>PDF</span>
+              </button>
+              <button type="button" id="printRecapBtn" class="btn btn-primary btn-sm">
+                <i data-lucide="printer" width="14" height="14"></i>
+                <span>Cetak Rekap</span>
+              </button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="print-report-header">
+              <div style="width: 56px; flex-shrink: 0;">
+                <?!= include('BpsLogo'); ?>
+              </div>
+              <div>
+                <div style="font-weight: 700; font-size: 1.05rem;">BADAN PUSAT STATISTIK KABUPATEN KUANTAN SINGINGI</div>
+                <div style="font-size: 0.92rem; color: #D96813; font-weight: 600;">REKAPITULASI BULANAN BUKU TAMU DIGITAL</div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Periode (Bulan / Tahun)</th>
+                    <th>Supervisi</th>
+                    <th>Konsultasi</th>
+                    <th>Pengantaran Dokumen</th>
+                    <th>Pengolahan</th>
+                    <th>Wilkerstat</th>
+                    <th>Pembaruan Data</th>
+                    <th>Lainnya</th>
+                    <th>Total Kunjungan</th>
+                  </tr>
+                </thead>
+                <tbody id="recapTableBody">
+                  <tr><td colspan="9" style="text-align: center; padding: 28px; color: var(--gray-text);">Memuat rekapitulasi...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 4: QR CODE & POSTER A4 ==================== -->
+      <div id="view-qrcode" class="admin-view hidden">
+        <div class="qr-grid">
+          <!-- Kolom Kiri: QR Code Controls -->
+          <div class="qr-left-col">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div class="panel-title">
+                  <i data-lucide="qr-code" width="18" height="18" style="color: var(--orange-primary);"></i>
+                  <span>QR Code Buku Tamu</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div id="devUrlWarning" class="alert-inline error hidden" style="background: var(--warning-bg); color: var(--warning-text); border-color: #FCD34D;">
+                  <i data-lucide="alert-triangle" width="17" height="17"></i>
+                  <span>Terdeteksi URL <code>/dev</code>. Untuk pengunjung umum, pastikan menggunakan URL produksi <code>/exec</code> hasil Deploy Web App.</span>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 14px;">
+                  <label for="qrTargetUrlInput" class="form-label">URL Formulir Pengunjung (Aktif)</label>
+                  <div style="display: flex; gap: 6px;">
+                    <input type="url" id="qrTargetUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec">
+                    <button type="button" id="applyQrUrlBtn" class="btn btn-primary btn-sm" title="Terapkan &amp; Simpan URL">Terapkan</button>
+                  </div>
+                  <span style="font-size: 0.74rem; color: var(--gray-text);">QR Code otomatis mengarah ke halaman formulir pengunjung (tanpa login Google &amp; bukan halaman admin).</span>
+                </div>
+
+                <div class="qr-preview-box">
+                  <div style="font-size: 0.78rem; font-weight: 700; color: var(--orange-dark);">BADAN PUSAT STATISTIK KABUPATEN KUANTAN SINGINGI</div>
+                  <div style="font-size: 1.05rem; font-weight: 800; margin-top: 2px;">BUKU TAMU DIGITAL</div>
+                  <div id="qrCanvasStage" class="qr-canvas-stage"></div>
+                  <div id="qrUrlDisplay" style="font-size: 0.74rem; color: var(--gray-text); word-break: break-all;"></div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px;">
+                  <button type="button" id="downloadQrPngBtn" class="btn btn-outline btn-sm">
+                    <i data-lucide="download" width="14" height="14"></i>
+                    <span>PNG</span>
+                  </button>
+                  <button type="button" id="downloadQrJpgBtn" class="btn btn-outline btn-sm">
+                    <i data-lucide="download" width="14" height="14"></i>
+                    <span>JPG</span>
+                  </button>
+                  <button type="button" id="downloadQrSvgBtn" class="btn btn-outline btn-sm">
+                    <i data-lucide="download" width="14" height="14"></i>
+                    <span>SVG</span>
+                  </button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;">
+                  <button type="button" id="downloadPosterPdfBtn" class="btn btn-soft-orange btn-sm">
+                    <i data-lucide="file-down" width="15" height="15"></i>
+                    <span>Poster PDF (A4)</span>
+                  </button>
+                  <button type="button" id="downloadPosterPngBtn" class="btn btn-soft-orange btn-sm">
+                    <i data-lucide="image" width="15" height="15"></i>
+                    <span>Poster PNG (A4)</span>
+                  </button>
+                </div>
+
+                <button type="button" id="printPosterBtn" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                  <i data-lucide="printer" width="16" height="16"></i>
+                  <span>Cetak Poster A4</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Poster A4 Portrait Live Preview -->
+          <div class="panel-card">
+            <div class="panel-header no-print">
+              <div class="panel-title">
+                <i data-lucide="file-image" width="18" height="18" style="color: var(--orange-primary);"></i>
+                <span>Pratinjau Poster QR Code A4 Portrait (Siap Cetak)</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="poster-preview-scroll">
+                <div id="posterA4Element" class="poster-a4-sheet">
+                  <div class="poster-top-accent">
+                    <div class="poster-logo-circle">
+                      <?!= include('BpsLogo'); ?>
+                    </div>
+                    <div class="poster-instansi">
+                      BADAN PUSAT STATISTIK<br>KABUPATEN KUANTAN SINGINGI
+                    </div>
+                    <div class="poster-app-badge">BUKU TAMU DIGITAL</div>
+                  </div>
+
+                  <div class="poster-center-body">
+                    <div class="poster-welcome">"SELAMAT DATANG DI BPS KABUPATEN KUANTAN SINGINGI"</div>
+
+                    <div class="poster-qr-frame">
+                      <div id="posterQrStage"></div>
+                    </div>
+
+                    <div class="poster-scan-cta">SCAN QR CODE UNTUK MENGISI BUKU TAMU</div>
+
+                    <div class="poster-steps-box">
+                      <div class="poster-steps-title">Petunjuk:</div>
+                      <ol class="poster-steps-list">
+                        <li>Buka kamera smartphone.</li>
+                        <li>Arahkan kamera ke QR Code.</li>
+                        <li>Klik tautan yang muncul.</li>
+                        <li>Isi formulir buku tamu.</li>
+                        <li>Bubuhkan tanda tangan digital.</li>
+                      </ol>
+                    </div>
+
+                    <div id="posterUrlCaption" class="poster-url-caption"></div>
+                  </div>
+
+                  <div class="poster-footer-bar">"Terima Kasih Telah Berkunjung"</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 5: GALERI & FOTO BERANDA ==================== -->
+      <div id="view-gallery" class="admin-view hidden">
+        <div class="gallery-admin-grid">
+          <!-- Panel Impor Foto -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">
+                <i data-lucide="image-plus" width="18" height="18" style="color: var(--orange-primary);"></i>
+                <span>Impor Foto Pegawai &amp; Lainnya ke Beranda</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="gallery-import-tabs" role="tablist">
+                <button type="button" class="import-tab-btn active" data-import-tab="upload">
+                  <i data-lucide="upload" width="15" height="15"></i>
+                  <span>Upload File Foto</span>
+                </button>
+                <button type="button" class="import-tab-btn" data-import-tab="drive">
+                  <i data-lucide="hard-drive" width="15" height="15"></i>
+                  <span>Impor dari Google Drive</span>
+                </button>
+              </div>
+
+              <!-- Tab 1: Upload dari Komputer/HP (Single atau Batch) -->
+              <div id="importTabUpload" class="import-tab-panel">
+                <label for="galleryFileInput" class="gallery-dropzone" id="galleryDropzone">
+                  <i data-lucide="cloud-upload" width="32" height="32" style="color: var(--orange-primary);"></i>
+                  <strong>Klik atau seret foto ke sini</strong>
+                  <span>Bisa pilih 1 atau banyak foto sekaligus (JPG, PNG, WEBP • otomatis dioptimasi)</span>
+                  <input type="file" id="galleryFileInput" accept="image/png,image/jpeg,image/webp" multiple class="hidden">
+                </label>
+
+                <div id="galleryUploadQueue" class="gallery-upload-queue hidden"></div>
+
+                <div id="galleryUploadActions" class="hidden" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                  <button type="button" id="clearGalleryQueueBtn" class="btn btn-outline btn-sm">Kosongkan Antrian</button>
+                  <button type="button" id="submitGalleryUploadBtn" class="btn btn-primary">
+                    <i data-lucide="upload-cloud" width="16" height="16"></i>
+                    <span id="submitGalleryUploadText">Impor Foto ke Beranda</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tab 2: Impor dari Link / ID Google Drive -->
+              <form id="driveImportForm" class="import-tab-panel hidden">
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <label class="form-label" for="driveImportUrlInput">Link atau File ID Google Drive <span class="req">*</span></label>
+                  <input type="text" id="driveImportUrlInput" class="form-control" placeholder="https://drive.google.com/file/d/.../view atau File ID" required>
+                </div>
+                <div class="form-grid" style="gap: 12px; margin-bottom: 12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="driveImportCategory">Kategori <span class="req">*</span></label>
+                    <select id="driveImportCategory" class="form-control" required>
+                      <option value="Pegawai BPS">Pegawai BPS</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="driveImportOrder">Urutan Tampil</label>
+                    <input type="number" id="driveImportOrder" class="form-control" min="1" value="1">
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <label class="form-label" for="driveImportTitle">Nama Pegawai / Judul Foto <span class="req">*</span></label>
+                  <input type="text" id="driveImportTitle" class="form-control" placeholder="Contoh: Nama Pegawai / Gedung BPS" maxlength="100" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label" for="driveImportDesc">Jabatan / Keterangan</label>
+                  <input type="text" id="driveImportDesc" class="form-control" placeholder="Contoh: Kepala BPS / Petugas Pelayanan PST" maxlength="180">
+                </div>
+                <button type="submit" id="submitDriveImportBtn" class="btn btn-primary" style="width: 100%;">
+                  <i data-lucide="download-cloud" width="16" height="16"></i>
+                  <span>Impor dari Google Drive</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Panel Daftar Foto Beranda -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">
+                <i data-lucide="layout-grid" width="18" height="18" style="color: var(--orange-primary);"></i>
+                <span>Foto yang Tampil di Beranda (<span id="adminGalleryCount">0</span>)</span>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <select id="adminGalleryFilter" class="form-control" style="width: auto; padding: 6px 12px; font-size: 0.84rem;">
+                  <option value="ALL">Semua Kategori</option>
+                  <option value="Pegawai BPS">Pegawai BPS</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+                <button type="button" id="refreshGalleryBtn" class="btn btn-soft-orange btn-sm">
+                  <i data-lucide="refresh-cw" width="14" height="14"></i>
+                  <span>Refresh</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="adminGalleryGrid" class="admin-gallery-grid">
+                <div class="gallery-empty-state">Memuat daftar foto beranda...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== ADMIN MODALS ==================== -->
+  <!-- Modal Detail Pengunjung -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i data-lucide="user-check" width="18" height="18" style="color: var(--orange-dark);"></i><span>Detail Kunjungan Pengunjung</span></h3>
+        <button type="button" class="modal-close-btn" data-close-modal="detailModal"><i data-lucide="x" width="16" height="16"></i></button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-soft-orange" id="detailViewSigBtn">
+          <i data-lucide="pen-tool" width="15" height="15"></i>
+          <span>Lihat Tanda Tangan</span>
+        </button>
+        <button type="button" class="btn btn-outline" data-close-modal="detailModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tanda Tangan -->
+  <div id="signatureModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3><i data-lucide="pen-tool" width="18" height="18" style="color: var(--orange-dark);"></i><span>Tanda Tangan Digital</span></h3>
+        <button type="button" class="modal-close-btn" data-close-modal="signatureModal"><i data-lucide="x" width="16" height="16"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="sigVisitorCaption" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 10px;"></div>
+        <div id="signaturePreviewStage" class="signature-preview-stage">
+          <span style="color: var(--gray-text);">Memuat tanda tangan dari Google Drive...</span>
+        </div>
+        <div style="font-size: 0.74rem; color: var(--gray-text); margin-top: 8px;">
+          Disimpan dengan akses terbatas di Google Drive BPS Kabupaten Kuantan Singingi.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="signatureModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Pengunjung -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i data-lucide="pencil" width="18" height="18" style="color: var(--orange-dark);"></i><span>Edit Data Pengunjung #<span id="editNomorLabel"></span></span></h3>
+        <button type="button" class="modal-close-btn" data-close-modal="editModal"><i data-lucide="x" width="16" height="16"></i></button>
+      </div>
+      <form id="editVisitorForm">
+        <div class="modal-body">
+          <input type="hidden" id="editNomorInput">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="editNamaInput">Nama Lengkap <span class="req">*</span></label>
+            <input type="text" id="editNamaInput" class="form-control" required maxlength="120">
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="editJabatanInput">Jabatan <span class="req">*</span></label>
+            <input type="text" id="editJabatanInput" class="form-control" required maxlength="120">
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="editNoTeleponInput">No. Telepon <span class="req">*</span></label>
+            <input type="tel" id="editNoTeleponInput" class="form-control" required maxlength="25">
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="editEmailInput">Alamat Email</label>
+            <input type="email" id="editEmailInput" class="form-control" maxlength="150">
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="editAlamatInput">Alamat <span class="req">*</span></label>
+            <textarea id="editAlamatInput" class="form-control" rows="2" required maxlength="400"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="editTujuanSelect">Maksud dan Tujuan <span class="req">*</span></label>
+            <select id="editTujuanSelect" class="form-control" required>
+              <option value="Supervisi">Supervisi</option>
+              <option value="Konsultasi">Konsultasi</option>
+              <option value="Pengantaran Dokumen">Pengantaran Dokumen</option>
+              <option value="Pengolahan">Pengolahan</option>
+              <option value="Wilkerstat">Wilkerstat</option>
+              <option value="Pembaruan Data">Pembaruan Data</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group hidden" id="editKetLainnyaGroup" style="margin-bottom: 12px;">
+            <label class="form-label" for="editKetLainnyaInput">Keterangan Tujuan Lainnya <span class="req">*</span></label>
+            <input type="text" id="editKetLainnyaInput" class="form-control" maxlength="250">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="editModal">Batal</button>
+          <button type="submit" id="saveEditBtn" class="btn btn-primary">
+            <i data-lucide="save" width="15" height="15"></i>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3><i data-lucide="trash-2" width="18" height="18" style="color: #DC2626;"></i><span>Konfirmasi Hapus Data</span></h3>
+        <button type="button" class="modal-close-btn" data-close-modal="deleteModal"><i data-lucide="x" width="16" height="16"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.92rem;">Apakah Anda yakin ingin menghapus data pengunjung <strong id="deleteTargetName"></strong> (Nomor #<span id="deleteTargetNomor"></span>)?</p>
+        <p style="font-size: 0.8rem; color: var(--danger-text); margin-top: 8px;">Tindakan ini akan menghapus baris data di Google Sheets dan memindahkan file tanda tangan ke Trash Google Drive.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="deleteModal">Batal</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">
+          <i data-lucide="trash-2" width="15" height="15"></i>
+          <span>Ya, Hapus Data</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Foto Beranda -->
+  <div id="editGalleryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3><i data-lucide="pencil" width="18" height="18" style="color: var(--orange-dark);"></i><span>Edit Foto Beranda #<span id="editGalleryIdLabel"></span></span></h3>
+        <button type="button" class="modal-close-btn" data-close-modal="editGalleryModal"><i data-lucide="x" width="16" height="16"></i></button>
+      </div>
+      <form id="editGalleryForm">
+        <div class="modal-body">
+          <input type="hidden" id="editGalleryIdInput">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="editGalleryCategory">Kategori <span class="req">*</span></label>
+            <select id="editGalleryCategory" class="form-control" required>
+              <option value="Pegawai BPS">Pegawai BPS</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="editGalleryTitle">Nama Pegawai / Judul <span class="req">*</span></label>
+            <input type="text" id="editGalleryTitle" class="form-control" required maxlength="100">
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="editGalleryDesc">Jabatan / Keterangan</label>
+            <input type="text" id="editGalleryDesc" class="form-control" maxlength="180">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editGalleryOrder">Urutan Tampil</label>
+            <input type="number" id="editGalleryOrder" class="form-control" min="1" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="editGalleryModal">Batal</button>
+          <button type="submit" id="saveGalleryEditBtn" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus Foto Beranda -->
+  <div id="deleteGalleryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3><i data-lucide="trash-2" width="18" height="18" style="color: #DC2626;"></i><span>Hapus Foto Beranda</span></h3>
+        <button type="button" class="modal-close-btn" data-close-modal="deleteGalleryModal"><i data-lucide="x" width="16" height="16"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.92rem;">Hapus foto <strong id="deleteGalleryTargetName"></strong> dari halaman Beranda?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="deleteGalleryModal">Batal</button>
+        <button type="button" id="confirmDeleteGalleryBtn" class="btn btn-danger">Ya, Hapus Foto</button>
+      </div>
+    </div>
+  </div>
+</section>

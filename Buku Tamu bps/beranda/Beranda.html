@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — BPS Kabupaten Kuantan Singingi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-theme.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .bg-primary-gradient {
+      background: linear-gradient(115deg, #B95635 0%, #D47752 50%, #E9A078 100%);
+    }
+    .bg-soft-gradient {
+      background: linear-gradient(135deg, #F3C3A5 0%, #F8D9C5 50%, #FFF0E7 100%);
+    }
+    .bg-button-gradient {
+      background: linear-gradient(115deg, #9B441F 0%, #B95635 100%);
+    }
+    .bg-hero-overlay {
+      background: linear-gradient(90deg, rgba(75, 30, 20, 0.84) 0%, rgba(185, 86, 53, 0.58) 55%, rgba(217, 130, 89, 0.22) 100%);
+    }
+    .hero-slide {
+      transition: opacity 600ms ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- STICKY HEADER (Public Shell) -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
+    <!-- Top Identity & Right-Top Logo Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/60">
+      <a href="Beranda.html" class="flex items-center gap-3 group">
+        <img src="../assets/img/logo-bps.jpg" alt="Logo BPS Kabupaten Kuantan Singingi" class="w-10 h-10 rounded-md object-contain bg-white border border-outline-variant/60 p-1 shrink-0 shadow-sm">
+        <div>
+          <p class="font-title text-title-md text-on-surface tracking-tight uppercase leading-tight">
+            BPS KABUPATEN KUANTAN SINGINGI
+          </p>
+          <p class="font-label text-label-md text-on-surface-variant">
+            Badan Pusat Statistik Kabupaten Kuantan Singingi
+          </p>
+        </div>
+      </a>
+
+      <!-- Right-Top: Official Logo Area (Admin Managed, object-fit: contain) -->
+      <div id="header-logo-bar" class="flex items-center gap-2.5 sm:gap-3" aria-label="Area Logo Resmi">
+        <div class="h-10 px-3 rounded-md bg-surface-container border border-dashed border-outline flex items-center gap-2" title="Slot Logo Resmi BPS (diunggah oleh Admin)">
+          <i data-lucide="shield-check" class="w-4 h-4 text-bps-blue shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm text-on-surface whitespace-nowrap">Logo Resmi BPS</span>
+        </div>
+        <div class="h-10 px-3 rounded-md bg-surface-container-low border border-dashed border-light-terracotta flex items-center gap-2" title="Slot Logo Sensus Ekonomi 2026 (diunggah oleh Admin)">
+          <i data-lucide="award" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm text-on-primary-container whitespace-nowrap">Sensus Ekonomi 2026</span>
+        </div>
+        <div class="hidden sm:flex h-10 px-3 rounded-md bg-surface-container border border-dashed border-outline items-center gap-2" title="Slot Logo Program / Kegiatan Tambahan">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm text-on-surface whitespace-nowrap">Logo Program</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1">
+        <a href="Beranda.html" aria-current="page" class="px-3.5 py-2 rounded-md bg-surface-container-low text-on-primary-container font-label text-label-lg transition-colors duration-state-change">Beranda</a>
+        <a href="../layanan/Layanan.html" class="px-3.5 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change">Layanan</a>
+        <a href="../kontak/Kontak.html" class="px-3.5 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change">Kontak</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-lg">Menu</span>
+      </button>
+
+      <!-- Primary Header CTA: Login Admin -->
+      <div class="flex items-center gap-3 ml-auto">
+        <a href="../admin/index.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-primary-terracotta transition-colors duration-state-change shadow-sm">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="font-label text-label-lg uppercase">LOGIN ADMIN</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-outline-variant bg-surface px-4 py-3">
+      <nav class="flex flex-col gap-1" aria-label="Navigasi Seluler">
+        <a href="Beranda.html" class="px-3 py-2 rounded-md bg-surface-container-low text-on-primary-container font-label text-label-lg">Beranda</a>
+        <a href="../layanan/Layanan.html" class="px-3 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg">Layanan</a>
+        <a href="../kontak/Kontak.html" class="px-3 py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg">Kontak</a>
+        <a href="../admin/index.html" class="px-3 py-2 rounded-md text-primary hover:bg-surface-container-low font-label text-label-lg">Dashboard Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- HERO SLIDER -->
+    <section id="hero-slider" class="relative w-full h-[520px] sm:h-[580px] lg:h-[640px] overflow-hidden bg-primary-gradient" aria-label="Galeri Utama Kantor BPS Kabupaten Kuantan Singingi">
+      <div id="hero-slides-host">
+        <div class="hero-slide absolute inset-0 opacity-100 bg-primary-gradient" data-slide="0"></div>
+        <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none bg-soft-gradient" data-slide="1"></div>
+        <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none bg-primary-gradient" data-slide="2"></div>
+        <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none bg-soft-gradient" data-slide="3"></div>
+        <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none bg-primary-gradient" data-slide="4"></div>
+      </div>
+
+      <!-- Terracotta Transparent Overlay Gradient -->
+      <div class="absolute inset-0 bg-hero-overlay pointer-events-none"></div>
+
+      <!-- Fixed Welcome Text Overlaid on Slider -->
+      <div class="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center">
+        <div class="max-w-2xl flex flex-col gap-5 text-on-primary">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-text/75 border border-surface/30 w-fit">
+            <i data-lucide="map-pin" class="w-4 h-4 text-light-terracotta" aria-hidden="true"></i>
+            <span id="hero-badge-text" class="font-label text-label-md text-on-primary">Portal Resmi Instansi Pemerintah</span>
+          </div>
+
+          <h1 id="hero-title-text" class="font-display text-display-lg-mobile md:text-display-lg text-on-primary text-balance uppercase tracking-tight">
+            SELAMAT DATANG<br>DI KANTOR BADAN PUSAT STATISTIK<br>KABUPATEN KUANTAN SINGINGI
+          </h1>
+
+          <p id="hero-subtitle-text" class="font-body text-body-lg text-warm-cream max-w-xl text-pretty">
+            "Melayani dengan Data, Membangun dengan Informasi."
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="../buku-tamu/BukuTamuDigital.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-button-gradient text-on-primary border border-peach-terracotta/50 hover:opacity-95 transition-opacity duration-state-change shadow-md">
+              <i data-lucide="book-open-check" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg uppercase">BUKU TAMU DIGITAL</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider Arrow Controls -->
+      <button id="hero-prev" type="button" aria-label="Slide sebelumnya" class="hidden sm:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-surface/20 hover:bg-surface/35 text-on-primary border border-surface/30 items-center justify-center transition-colors duration-state-change">
+        <i data-lucide="chevron-left" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+      <button id="hero-next" type="button" aria-label="Slide berikutnya" class="hidden sm:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-surface/20 hover:bg-surface/35 text-on-primary border border-surface/30 items-center justify-center transition-colors duration-state-change">
+        <i data-lucide="chevron-right" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+
+      <!-- Bottom Bar: Pagination Dots & Slide Caption -->
+      <div class="absolute bottom-5 inset-x-0 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div id="hero-dots-host" class="flex items-center gap-2" role="tablist" aria-label="Pilih slide hero">
+          <button type="button" class="hero-dot w-8 h-2.5 rounded-full bg-surface transition-all" data-dot="0" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot w-2.5 h-2.5 rounded-full bg-surface/45 hover:bg-surface/75 transition-all" data-dot="1" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot w-2.5 h-2.5 rounded-full bg-surface/45 hover:bg-surface/75 transition-all" data-dot="2" aria-label="Slide 3"></button>
+          <button type="button" class="hero-dot w-2.5 h-2.5 rounded-full bg-surface/45 hover:bg-surface/75 transition-all" data-dot="3" aria-label="Slide 4"></button>
+          <button type="button" class="hero-dot w-2.5 h-2.5 rounded-full bg-surface/45 hover:bg-surface/75 transition-all" data-dot="4" aria-label="Slide 5"></button>
+        </div>
+        <p id="hero-caption" class="hidden sm:block font-label text-label-md text-warm-cream bg-dark-text/45 px-3 py-1.5 rounded-full border border-surface/20">
+          Slide 1/5 — Tampak Depan Gedung Kantor (Siap Unggah Foto Resmi)
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. LAYANAN STATISTIK -->
+    <section id="layanan-statistik" class="py-12 lg:py-section bg-surface-container">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <h2 class="font-headline text-headline-md lg:text-headline-lg text-on-surface">Layanan Statistik</h2>
+          <p class="text-body-md text-on-surface mt-1">
+            Layanan publik yang tersedia di BPS Kabupaten Kuantan Singingi untuk memenuhi kebutuhan data dan konsultasi statistik.
+          </p>
+        </div>
+
+        <div id="layanan-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <article class="h-full bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="w-11 h-11 rounded-md bg-surface-container-low text-on-primary-container flex items-center justify-center"><i data-lucide="building" class="w-5 h-5"></i></div>
+              <h3 class="font-title text-title-md text-on-surface">Pelayanan Statistik Terpadu (PST)</h3>
+              <p class="text-body-md text-on-surface-variant">Akses terpadu layanan data, perpustakaan statistik, dan informasi publik.</p>
+            </div>
+            <a href="../layanan/Layanan.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1">Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </article>
+
+          <article class="h-full bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="w-11 h-11 rounded-md bg-surface-container-low text-on-primary-container flex items-center justify-center"><i data-lucide="message-square-text" class="w-5 h-5"></i></div>
+              <h3 class="font-title text-title-md text-on-surface">Konsultasi Statistik</h3>
+              <p class="text-body-md text-on-surface-variant">Pendampingan metodologi, konsep definisi, dan interpretasi data.</p>
+            </div>
+            <a href="../layanan/Layanan.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1">Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </article>
+
+          <article class="h-full bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="w-11 h-11 rounded-md bg-surface-container-low text-on-primary-container flex items-center justify-center"><i data-lucide="file-spreadsheet" class="w-5 h-5"></i></div>
+              <h3 class="font-title text-title-md text-on-surface">Permintaan Data</h3>
+              <p class="text-body-md text-on-surface-variant">Pengajuan permintaan tabel statistik maupun data mikro sesuai ketentuan.</p>
+            </div>
+            <a href="../layanan/Layanan.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1">Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CTA BUKU TAMU DIGITAL -->
+    <section class="py-14 bg-primary-gradient text-on-primary">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-5">
+        <div class="w-14 h-14 rounded-full bg-surface/15 border border-surface/30 flex items-center justify-center">
+          <i data-lucide="book-open-check" class="w-7 h-7 text-on-primary" aria-hidden="true"></i>
+        </div>
+        <h2 class="font-headline text-headline-md lg:text-headline-lg text-on-primary text-balance">
+          Berikan Informasi Kunjungan Anda
+        </h2>
+        <p class="text-body-lg text-warm-cream max-w-2xl text-pretty">
+          Silakan isi Buku Tamu Digital sebagai bagian dari pencatatan pelayanan dan kunjungan di BPS Kabupaten Kuantan Singingi.
+        </p>
+        <a href="../buku-tamu/BukuTamuDigital.html" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-md bg-surface text-primary hover:bg-warm-cream transition-colors duration-state-change shadow-lg mt-1">
+          <i data-lucide="edit-3" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-lg uppercase">ISI BUKU TAMU DIGITAL</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER WEBSITE (Deep Terracotta) -->
+  <footer id="kontak-footer" class="bg-primary text-on-primary pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-on-primary/20">
+        <div class="flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-on-primary uppercase">BPS KABUPATEN KUANTAN SINGINGI</h3>
+          <p class="text-body-md text-warm-cream">
+            Badan Pusat Statistik Kabupaten Kuantan Singingi — Melayani dengan Data, Membangun dengan Informasi.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h4 class="font-title text-title-md text-on-primary">Navigasi</h4>
+          <ul class="flex flex-col gap-2 text-body-md text-warm-cream">
+            <li><a href="Beranda.html" class="hover:underline">Beranda</a></li>
+            <li><a href="../layanan/Layanan.html" class="hover:underline">Layanan</a></li>
+            <li><a href="../kontak/Kontak.html" class="hover:underline">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h4 class="font-title text-title-md text-on-primary">Layanan</h4>
+          <ul class="flex flex-col gap-2 text-body-md text-warm-cream">
+            <li><a href="../layanan/Layanan.html" class="hover:underline">Pelayanan Statistik Terpadu (PST)</a></li>
+            <li><a href="../layanan/Layanan.html" class="hover:underline">Konsultasi Statistik</a></li>
+            <li><a href="../layanan/Layanan.html" class="hover:underline">Permintaan Data</a></li>
+            <li><a href="../buku-tamu/BukuTamuDigital.html" class="hover:underline">Buku Tamu Digital</a></li>
+            <li><a href="../kontak/Kontak.html" class="hover:underline">Kontak Kantor</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h4 class="font-title text-title-md text-on-primary">Kontak Kantor</h4>
+          <ul class="flex flex-col gap-2.5 text-body-md text-warm-cream">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 shrink-0 mt-1" aria-hidden="true"></i>
+              <span id="shell-alamat">[Alamat Resmi Kantor BPS Kab. Kuantan Singingi]</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span id="shell-telepon">[Nomor Telepon Resmi]</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span id="shell-email">[email@bps.go.id]</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-label-md text-warm-cream">
+        <p id="shell-footer-note">© 2026 Badan Pusat Statistik Kabupaten Kuantan Singingi.</p>
+        <div class="flex items-center gap-4">
+          <a id="shell-ig-link" href="../kontak/Kontak.html" aria-label="Instagram" class="hover:text-on-primary"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          <a id="shell-yt-link" href="../kontak/Kontak.html" aria-label="YouTube" class="hover:text-on-primary"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+          <a id="shell-web-link" href="../kontak/Kontak.html" aria-label="Website" class="hover:text-on-primary"><i data-lucide="globe" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Publication Detail Modal -->
+  <div id="pub-modal" class="hidden fixed inset-0 z-50 bg-dark-text/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pub-modal-title">
+    <div class="bg-surface rounded-xl border border-outline-variant max-w-lg w-full p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-4">
+        <h3 id="pub-modal-title" class="font-headline text-headline-md text-on-surface">Detail Publikasi</h3>
+        <button id="pub-modal-close" type="button" aria-label="Tutup modal" class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="pub-modal-body" class="text-body-md text-on-surface-variant">
+        Ringkasan publikasi resmi BPS Kabupaten Kuantan Singingi.
+      </p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button id="pub-modal-ok" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- News Detail Modal -->
+  <div id="news-modal" class="hidden fixed inset-0 z-50 bg-dark-text/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+    <div class="bg-surface rounded-xl border border-outline-variant max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p id="news-modal-meta" class="font-label text-label-md text-primary mb-1"></p>
+          <h3 id="news-modal-title" class="font-headline text-headline-md text-on-surface">Detail Berita</h3>
+        </div>
+        <button id="news-modal-close" type="button" aria-label="Tutup modal" class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="news-modal-body" class="text-body-md text-on-surface whitespace-pre-line"></p>
+      <div class="flex justify-end gap-3 pt-2 border-t border-outline-variant">
+        <button id="news-modal-ok" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js?v=20261209"></script>
+  <script src="../assets/js/api.js?v=20261209"></script>
+  <script src="../assets/js/shared-shell.js?v=20261209"></script>
+  <script src="../assets/js/beranda.js?v=20261209"></script>
+</body>
+</html>

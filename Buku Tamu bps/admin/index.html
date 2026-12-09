@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — BPS Kabupaten Kuantan Singingi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-theme.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    .bg-primary-gradient {
+      background: linear-gradient(115deg, #B95635 0%, #D47752 50%, #E9A078 100%);
+    }
+    @media print {
+      .no-print, #admin-sidebar, #admin-topbar { display: none !important; }
+      body, main { background: #FFFFFF !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== 1. LOGIN ADMIN GATE ==================== -->
+  <section id="admin-login-screen" class="min-h-screen flex items-center justify-center p-4 bg-surface-container">
+    <div class="w-full max-w-md bg-surface rounded-xl border border-outline-variant shadow-lg overflow-hidden">
+      <div class="bg-primary-gradient p-7 text-center text-on-primary">
+        <div class="w-12 h-12 rounded-lg bg-surface/20 border border-surface/30 mx-auto mb-3 flex items-center justify-center">
+          <i data-lucide="shield" class="w-6 h-6"></i>
+        </div>
+        <h1 class="font-headline text-headline-md uppercase tracking-tight">Login Administrator</h1>
+        <p class="text-body-md text-warm-cream mt-1">Portal Resmi &amp; Buku Tamu Digital • BPS Kab. Kuantan Singingi</p>
+      </div>
+
+      <form id="admin-login-form" class="p-6 sm:p-7 flex flex-col gap-4" novalidate>
+        <div id="login-error-box" class="hidden rounded-md bg-error-container text-on-error-container px-4 py-3 text-body-md flex items-center gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span id="login-error-msg"></span>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Username</span>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="Masukkan username admin" class="rounded-md border border-outline-variant px-4 py-2.5 text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Password</span>
+          <div class="relative">
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full rounded-md border border-outline-variant px-4 py-2.5 pr-11 text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+            <button id="toggle-pass-btn" type="button" aria-label="Lihat password" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </label>
+
+        <div id="login-api-config-box" class="hidden rounded-lg bg-surface-container-low border border-light-terracotta p-3.5 flex flex-col gap-2">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-primary-container">URL Backend Apps Script (/exec)</span>
+            <input id="login-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="rounded-md border border-outline-variant px-3 py-1.5 text-label-md bg-surface">
+          </label>
+        </div>
+
+        <button id="login-submit-btn" type="submit" class="mt-1 w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-terracotta font-label text-label-lg uppercase transition-colors disabled:opacity-60">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span id="login-btn-text">Masuk ke Dashboard</span>
+        </button>
+
+        <div class="pt-2 border-t border-outline-variant flex items-center justify-between text-label-sm text-on-surface-variant">
+          <a href="../beranda/Beranda.html" class="hover:text-primary inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Kembali ke Beranda</a>
+          <button id="toggle-api-box-btn" type="button" class="hover:text-primary underline">Atur URL API</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ADMIN WORKSPACE ==================== -->
+  <div id="admin-workspace" class="hidden flex-1 flex min-h-screen">
+    <!-- ADMIN SIDEBAR (12 Menu Items) -->
+    <aside id="admin-sidebar" class="hidden lg:flex flex-col w-[260px] shrink-0 bg-surface border-r border-outline-variant min-h-screen z-40">
+      <div class="p-5 border-b border-outline-variant flex items-center gap-3">
+        <div class="w-9 h-9 rounded-md bg-primary-gradient text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="shield" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <p class="font-title text-title-md text-on-surface leading-tight">Admin BPS</p>
+          <p class="font-label text-label-sm text-on-surface-variant">Kab. Kuantan Singingi</p>
+        </div>
+      </div>
+
+      <nav aria-label="Menu Admin" class="flex-1 p-3 flex flex-col gap-1 overflow-y-auto">
+        <button type="button" data-tab="dashboard" class="admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-primary-container font-label text-label-lg text-left">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 text-primary"></i><span>Dashboard</span>
+        </button>
+        <button type="button" data-tab="buku-tamu" class="admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface hover:bg-surface-container font-label text-label-md text-left">
+          <i data-lucide="book-open-check" class="w-4 h-4 text-on-surface-variant"></i><span>Data Buku Tamu</span>
+        </button>
+        <button type="button" data-tab="hero-slider" class="admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface hover:bg-surface-container font-label text-label-md text-left">
+          <i data-lucide="images" class="w-4 h-4 text-on-surface-variant"></i><span>Manajemen Hero Slider</span>
+        </button>
+        <button type="button" data-tab="manajemen-logo" class="admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface hover:bg-surface-container font-label text-label-md text-left">
+          <i data-lucide="award" class="w-4 h-4 text-on-surface-variant"></i><span>Manajemen Logo</span>
+        </button>
+        <button type="button" data-tab="layanan" class="admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface hover:bg-surface-container font-label text-label-md text-left">
+          <i data-lucide="headset" class="w-4 h-4 text-on-surface-variant"></i><span>Layanan</span>
+        </button>
+        <button type="button" data-tab="pengaturan" class="admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface hover:bg-surface-container font-label text-label-md text-left">
+          <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant"></i><span>Pengaturan Website</span>
+        </button>
+      </nav>
+
+      <div class="p-3 border-t border-outline-variant">
+        <button id="admin-logout-btn" type="button" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md text-error hover:bg-error-container font-label text-label-lg transition-colors">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header id="admin-topbar" class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="admin-menu-toggle" type="button" aria-label="Buka menu admin" class="lg:hidden p-2 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 id="admin-page-title" class="font-title text-title-lg text-on-surface">Dashboard Utama Admin</h1>
+            <p class="hidden sm:block font-label text-label-sm text-on-surface-variant">Portal Pengelolaan Konten &amp; Buku Tamu Digital</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="admin-refresh-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-primary"></i>
+            <span class="hidden sm:inline">Refresh</span>
+          </button>
+          <a href="../beranda/Beranda.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-outline-variant text-primary hover:bg-surface-container-low font-label text-label-md">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Lihat Portal Publik</span>
+          </a>
+          <div class="flex items-center gap-2.5 pl-3 border-l border-outline-variant">
+            <div class="w-9 h-9 rounded-full bg-surface-container-low text-on-primary-container flex items-center justify-center font-label text-label-lg">A</div>
+            <div class="hidden md:block">
+              <p id="admin-user-display" class="font-label text-label-md text-on-surface leading-tight">Administrator</p>
+              <p class="font-label text-label-sm text-on-surface-variant">BPS Kuantan Singingi</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="admin-tab flex flex-col gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <article class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between"><span class="font-label text-label-md text-on-surface-variant">Pengunjung Hari Ini</span><div class="w-8 h-8 rounded-md bg-surface-container-low text-primary flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4"></i></div></div>
+              <p id="kpi-today" class="font-headline text-headline-md text-on-surface tabular-nums">0</p>
+              <span class="font-label text-label-sm text-on-surface-variant">Asia/Jakarta</span>
+            </article>
+            <article class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between"><span class="font-label text-label-md text-on-surface-variant">Pengunjung Bulan Ini</span><div class="w-8 h-8 rounded-md bg-surface-container-low text-primary flex items-center justify-center"><i data-lucide="calendar" class="w-4 h-4"></i></div></div>
+              <p id="kpi-month" class="font-headline text-headline-md text-on-surface tabular-nums">0</p>
+              <span class="font-label text-label-sm text-on-surface-variant">Bulan berjalan</span>
+            </article>
+            <article class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between"><span class="font-label text-label-md text-on-surface-variant">Total Pengunjung</span><div class="w-8 h-8 rounded-md bg-surface-container-low text-primary flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></div></div>
+              <p id="kpi-total" class="font-headline text-headline-md text-on-surface tabular-nums">0</p>
+              <span class="font-label text-label-sm text-on-surface-variant">Tercatat di Google Sheets</span>
+            </article>
+            <article class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between"><span class="font-label text-label-md text-on-surface-variant">Total Berita</span><div class="w-8 h-8 rounded-md bg-surface-container-low text-primary flex items-center justify-center"><i data-lucide="newspaper" class="w-4 h-4"></i></div></div>
+              <p id="kpi-news" class="font-headline text-headline-md text-on-surface tabular-nums">0</p>
+              <span id="kpi-news-sub" class="font-label text-label-sm text-on-surface-variant">Artikel &amp; Dokumentasi</span>
+            </article>
+            <article class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between"><span class="font-label text-label-md text-on-surface-variant">Total Publikasi</span><div class="w-8 h-8 rounded-md bg-surface-container-low text-primary flex items-center justify-center"><i data-lucide="book-open" class="w-4 h-4"></i></div></div>
+              <p id="kpi-pubs" class="font-headline text-headline-md text-on-surface tabular-nums">0</p>
+              <span id="kpi-pubs-sub" class="font-label text-label-sm text-on-surface-variant">Dokumen Publikasi</span>
+            </article>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+              <div class="flex items-center justify-between"><div><h2 class="font-title text-title-md">Grafik Pengunjung Harian</h2><p class="font-label text-label-md text-on-surface-variant">7 Hari Terakhir</p></div><span class="font-label text-label-md px-2.5 py-1 rounded-full bg-surface-container-low text-on-primary-container">Harian</span></div>
+              <div class="h-52 relative"><canvas id="chart-daily-visitors"></canvas></div>
+            </div>
+            <div class="bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+              <div class="flex items-center justify-between"><div><h2 class="font-title text-title-md">Grafik Pengunjung Bulanan</h2><p class="font-label text-label-md text-on-surface-variant">Tren Kunjungan Tahun Berjalan</p></div><span class="font-label text-label-md px-2.5 py-1 rounded-full bg-surface-container-low text-on-primary-container">Bulanan</span></div>
+              <div class="h-52 relative"><canvas id="chart-monthly-visitors"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div class="xl:col-span-8 bg-surface rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+              <div class="p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
+                <div><h2 class="font-title text-title-md">Pengunjung Terbaru (Buku Tamu Digital)</h2><p class="font-label text-label-md text-on-surface-variant">Data langsung dari Google Sheets</p></div>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="dash-export-excel" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-outline-variant hover:bg-surface-container font-label text-label-md"><i data-lucide="file-spreadsheet" class="w-4 h-4 text-primary"></i> Excel</button>
+                  <button type="button" id="dash-print-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-outline-variant hover:bg-surface-container font-label text-label-md"><i data-lucide="printer" class="w-4 h-4 text-primary"></i> Cetak</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-container-low border-b border-outline-variant">
+                    <tr><th class="px-4 py-3 font-label text-label-md text-on-primary-container">No. Reg</th><th class="px-4 py-3 font-label text-label-md text-on-primary-container">Nama</th><th class="px-4 py-3 font-label text-label-md text-on-primary-container">Instansi</th><th class="px-4 py-3 font-label text-label-md text-on-primary-container">Tujuan</th><th class="px-4 py-3 font-label text-label-md text-on-primary-container">Tanggal</th></tr>
+                  </thead>
+                  <tbody id="dash-recent-visitors" class="divide-y divide-outline-variant text-body-md"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="xl:col-span-4 flex flex-col gap-6">
+              <div class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm flex flex-col gap-4">
+                <h2 class="font-title text-title-md">Aktivitas Admin Terbaru</h2>
+                <ul id="dash-activity-list" class="flex flex-col gap-3 text-body-md"></ul>
+              </div>
+              <div class="bg-surface-container-low rounded-lg border border-light-terracotta p-5 flex flex-col gap-2">
+                <h3 class="font-title text-title-md text-on-primary-container">Ringkasan Status Website</h3>
+                <p class="text-body-md">Hero Slider: <strong id="sum-slides" class="text-on-primary-container">0 Aktif</strong></p>
+                <p class="text-body-md">Logo Header: <strong id="sum-logos" class="text-on-primary-container">0 Aktif</strong></p>
+                <p class="text-body-md">Buku Tamu Digital: <strong class="text-success">Online</strong></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: DATA BUKU TAMU -->
+        <section id="tab-buku-tamu" class="admin-tab hidden flex flex-col gap-5">
+          <div class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm flex flex-col gap-4">
+            <div class="no-print grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+              <label class="flex flex-col gap-1 md:col-span-2"><span class="font-label text-label-md">Cari Nama / Instansi / No. Reg</span><input id="gb-filter-search" type="text" placeholder="Ketik kata kunci..." class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Filter Tanggal</span><input id="gb-filter-date" type="date" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Tujuan Kunjungan</span>
+                <select id="gb-filter-purpose" class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+                  <option value="">Semua Tujuan</option>
+                  <option value="Konsultasi Statistik">Konsultasi Statistik</option>
+                  <option value="Permintaan Data">Permintaan Data</option>
+                  <option value="Koordinasi">Koordinasi</option>
+                  <option value="Kunjungan Kerja">Kunjungan Kerja</option>
+                  <option value="Keperluan Administrasi">Keperluan Administrasi</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </label>
+              <button id="gb-filter-reset" type="button" class="px-4 py-2 rounded-md border border-outline-variant hover:bg-surface-container font-label text-label-md">Reset Filter</button>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-outline-variant">
+              <span class="font-label text-label-md text-on-surface-variant">Menampilkan <strong id="gb-count-badge" class="text-primary">0</strong> data kunjungan</span>
+              <div class="flex flex-wrap gap-2">
+                <button id="gb-export-excel" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-outline-variant hover:bg-surface-container font-label text-label-md"><i data-lucide="file-spreadsheet" class="w-4 h-4 text-success"></i> Export Excel</button>
+                <button id="gb-export-pdf" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-outline-variant hover:bg-surface-container font-label text-label-md"><i data-lucide="file-down" class="w-4 h-4 text-error"></i> Export PDF</button>
+                <button id="gb-print-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary hover:bg-primary-terracotta font-label text-label-md"><i data-lucide="printer" class="w-4 h-4"></i> Cetak</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th class="px-3 py-3 font-label text-label-md text-on-primary-container">No</th>
+                    <th class="px-3 py-3 font-label text-label-md text-on-primary-container">No. Reg</th>
+                    <th class="px-3 py-3 font-label text-label-md text-on-primary-container">Nama</th>
+                    <th class="px-3 py-3 font-label text-label-md text-on-primary-container">Instansi</th>
+                    <th class="px-3 py-3 font-label text-label-md text-on-primary-container">Nomor HP</th>
+                    <th class="px-3 py-3 font-label text-label-md text-on-primary-container">Tujuan</th>
+                    <th class="px-3 py-3 font-label text-label-md text-on-primary-container">Tanggal</th>
+                    <th class="no-print px-3 py-3 font-label text-label-md text-on-primary-container">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="gb-table-body" class="divide-y divide-outline-variant text-body-md"></tbody>
+              </table>
+            </div>
+
+            <div class="no-print flex items-center justify-between pt-2 text-label-md text-on-surface-variant">
+              <span id="gb-page-info">Halaman 1</span>
+              <div class="flex gap-2">
+                <button id="gb-prev-page" type="button" class="px-3 py-1.5 rounded-md border border-outline-variant disabled:opacity-50">Sebelumnya</button>
+                <button id="gb-next-page" type="button" class="px-3 py-1.5 rounded-md border border-outline-variant disabled:opacity-50">Berikutnya</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: MANAJEMEN HERO SLIDER -->
+        <section id="tab-hero-slider" class="admin-tab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form id="hero-form" class="lg:col-span-5 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4 h-fit">
+            <h2 class="font-title text-title-md">Tambah / Edit Slide Hero</h2>
+            <input type="hidden" id="hero-id">
+            <input type="hidden" id="hero-file-id">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Judul Slide *</span><input id="hero-judul" type="text" required placeholder="Contoh: Tampak Depan Kantor BPS Kuansing" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Subjudul / Keterangan</span><input id="hero-subjudul" type="text" placeholder="Keterangan singkat slide" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Urutan</span><input id="hero-urutan" type="number" min="1" value="1" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Status</span><select id="hero-aktif" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></label>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Upload Foto atau Video Kantor BPS Kuansing *</span><input id="hero-file-input" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" class="text-body-md"><span class="font-label text-label-sm text-on-surface-variant">Foto (PNG/JPG/WEBP maks. 2 MB) atau Video (MP4/WEBM maks. 20 MB)</span></label>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Simpan Slide</button>
+              <button type="button" id="hero-reset-btn" class="px-4 py-2.5 rounded-md border border-outline-variant font-label text-label-md">Batal</button>
+            </div>
+          </form>
+          <div class="lg:col-span-7 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm">
+            <h2 class="font-title text-title-md mb-4">Daftar Slide Hero</h2>
+            <div id="hero-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MANAJEMEN LOGO -->
+        <section id="tab-manajemen-logo" class="admin-tab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form id="logo-form" class="lg:col-span-5 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4 h-fit">
+            <h2 class="font-title text-title-md">Upload &amp; Pengaturan Logo</h2>
+            <input type="hidden" id="logo-id">
+            <input type="hidden" id="logo-file-id">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Jenis Logo *</span>
+              <select id="logo-jenis" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+                <option value="Logo BPS">Logo BPS</option>
+                <option value="Sensus Ekonomi 2026">Sensus Ekonomi 2026</option>
+                <option value="Logo Program">Logo Program</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Label Logo *</span><input id="logo-label" type="text" required placeholder="Contoh: Logo Resmi BPS" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Tinggi (px)</span><input id="logo-tinggi" type="number" min="24" max="80" value="40" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Urutan</span><input id="logo-urutan" type="number" min="1" value="1" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Status</span><select id="logo-aktif" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></label>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">File Logo Resmi (PNG/SVG/WEBP) *</span><input id="logo-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="text-body-md"></label>
+            <div id="logo-preview-box" class="hidden p-3 bg-surface-container rounded-md border border-outline-variant text-center"><img id="logo-preview-img" src="" alt="Preview logo" class="mx-auto object-contain h-12"></div>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Simpan Logo</button>
+              <button type="button" id="logo-reset-btn" class="px-4 py-2.5 rounded-md border border-outline-variant font-label text-label-md">Batal</button>
+            </div>
+          </form>
+          <div class="lg:col-span-7 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm">
+            <h2 class="font-title text-title-md mb-4">Daftar Logo Header Kanan Atas</h2>
+            <div id="logo-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: BERITA -->
+        <section id="tab-berita" class="admin-tab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form id="news-form" class="lg:col-span-5 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4 h-fit">
+            <h2 class="font-title text-title-md">Tulis / Edit Berita</h2>
+            <input type="hidden" id="news-id">
+            <input type="hidden" id="news-file-id">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Judul Berita *</span><input id="news-judul" type="text" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Kategori</span><input id="news-kategori" type="text" value="Berita Utama" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Tanggal</span><input id="news-tanggal" type="date" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Status</span><select id="news-status" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"><option value="Terbit">Terbit</option><option value="Draft">Draft</option></select></label>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Ringkasan</span><textarea id="news-ringkasan" rows="2" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Konten Berita *</span><textarea id="news-konten" rows="5" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Foto Berita</span><input id="news-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="text-body-md"></label>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Simpan Berita</button>
+              <button type="button" id="news-reset-btn" class="px-4 py-2.5 rounded-md border border-outline-variant font-label text-label-md">Batal</button>
+            </div>
+          </form>
+          <div class="lg:col-span-7 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm">
+            <h2 class="font-title text-title-md mb-4">Daftar Berita &amp; Kegiatan</h2>
+            <div id="news-list" class="flex flex-col gap-3"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: PUBLIKASI -->
+        <section id="tab-publikasi" class="admin-tab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form id="pub-form" class="lg:col-span-5 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4 h-fit">
+            <h2 class="font-title text-title-md">Tambah / Edit Publikasi</h2>
+            <input type="hidden" id="pub-id">
+            <input type="hidden" id="pub-cover-id">
+            <input type="hidden" id="pub-pdf-id">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Judul Publikasi *</span><input id="pub-judul" type="text" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Tahun</span><input id="pub-tahun" type="number" value="2026" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Kategori</span><input id="pub-kategori" type="text" value="Umum" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Status</span><select id="pub-status" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"><option value="Terbit">Terbit</option><option value="Draft">Draft</option></select></label>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Deskripsi</span><textarea id="pub-deskripsi" rows="3" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Upload Cover (Gambar)</span><input id="pub-cover-input" type="file" accept="image/png,image/jpeg,image/webp" class="text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Upload Dokumen PDF (Maks. 10 MB)</span><input id="pub-pdf-input" type="file" accept="application/pdf" class="text-body-md"></label>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Simpan Publikasi</button>
+              <button type="button" id="pub-reset-btn" class="px-4 py-2.5 rounded-md border border-outline-variant font-label text-label-md">Batal</button>
+            </div>
+          </form>
+          <div class="lg:col-span-7 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm">
+            <h2 class="font-title text-title-md mb-4">Katalog Publikasi</h2>
+            <div id="pub-list" class="flex flex-col gap-3"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: GALERI -->
+        <section id="tab-galeri" class="admin-tab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form id="gallery-form" class="lg:col-span-5 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4 h-fit">
+            <h2 class="font-title text-title-md">Tambah / Edit Foto Galeri</h2>
+            <input type="hidden" id="gal-id">
+            <input type="hidden" id="gal-file-id">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Judul Foto *</span><input id="gal-judul" type="text" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Keterangan</span><textarea id="gal-keterangan" rows="2" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Tanggal Kegiatan</span><input id="gal-tanggal" type="date" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Urutan</span><input id="gal-urutan" type="number" min="1" value="1" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Upload Foto *</span><input id="gal-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="text-body-md"></label>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Simpan Foto</button>
+              <button type="button" id="gal-reset-btn" class="px-4 py-2.5 rounded-md border border-outline-variant font-label text-label-md">Batal</button>
+            </div>
+          </form>
+          <div class="lg:col-span-7 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm">
+            <h2 class="font-title text-title-md mb-4">Galeri Dokumentasi</h2>
+            <div id="gal-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- TAB 8: PROFIL BPS -->
+        <section id="tab-profil" class="admin-tab hidden bg-surface rounded-lg border border-outline-variant p-6 shadow-sm">
+          <form id="profile-form" class="flex flex-col gap-4 max-w-4xl">
+            <h2 class="font-title text-title-lg">Manajemen Profil BPS Kabupaten Kuantan Singingi</h2>
+            <input type="hidden" id="prof-office-file-id">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Sejarah Instansi</span><textarea id="prof-in-sejarah" rows="3" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Visi</span><textarea id="prof-in-visi" rows="3" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Misi</span><textarea id="prof-in-misi" rows="3" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Tugas Pokok</span><textarea id="prof-in-tugas" rows="3" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Fungsi Utama</span><textarea id="prof-in-fungsi" rows="3" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Struktur Organisasi</span><textarea id="prof-in-struktur" rows="3" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Upload Foto Kantor Resmi</span><input id="prof-office-file" type="file" accept="image/png,image/jpeg,image/webp" class="text-body-md"></label>
+
+            <div class="pt-4 border-t border-outline-variant">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-title text-title-md">Profil Pimpinan &amp; Pegawai</h3>
+                <button type="button" id="add-staff-row-btn" class="px-3 py-1.5 rounded-md bg-surface-container-low text-on-primary-container font-label text-label-md">+ Tambah Pegawai</button>
+              </div>
+              <div id="prof-staff-list" class="flex flex-col gap-3"></div>
+            </div>
+
+            <div class="pt-2"><button type="submit" class="px-6 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Simpan Profil BPS</button></div>
+          </form>
+        </section>
+
+        <!-- TAB 9: DATA STATISTIK -->
+        <section id="tab-statistik" class="admin-tab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <form id="stat-form" class="bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-3">
+              <h2 class="font-title text-title-md">Tambah / Edit Indikator Statistik</h2>
+              <input type="hidden" id="stat-id">
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex flex-col gap-1"><span class="font-label text-label-md">Kategori *</span>
+                  <select id="stat-kategori" class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+                    <option value="Kependudukan">Kependudukan</option><option value="Sosial">Sosial</option><option value="Ekonomi">Ekonomi</option><option value="Pertanian">Pertanian</option><option value="Pendidikan">Pendidikan</option><option value="Kesehatan">Kesehatan</option><option value="Pemerintahan">Pemerintahan</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1"><span class="font-label text-label-md">Tahun *</span><input id="stat-tahun" type="number" value="2025" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              </div>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Nama Indikator *</span><input id="stat-indikator" type="text" required placeholder="Contoh: Jumlah Penduduk" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex flex-col gap-1"><span class="font-label text-label-md">Nilai *</span><input id="stat-nilai" type="text" required placeholder="Contoh: 356000" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+                <label class="flex flex-col gap-1"><span class="font-label text-label-md">Satuan</span><input id="stat-satuan" type="text" placeholder="Jiwa / % / km²" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              </div>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Kelompok / Kecamatan (Grafik)</span><input id="stat-kelompok" type="text" placeholder="Contoh: Kuantan Tengah" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Sumber Data</span><input id="stat-sumber" type="text" value="BPS Kabupaten Kuantan Singingi" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Simpan Indikator</button>
+                <button type="button" id="stat-reset-btn" class="px-4 py-2.5 rounded-md border border-outline-variant font-label text-label-md">Batal</button>
+              </div>
+            </form>
+
+            <div class="bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-3">
+              <h3 class="font-title text-title-md">Unggah Data Statistik (Excel/CSV)</h3>
+              <p class="text-body-md text-on-surface-variant">Kolom: <code>Kategori, Tahun, Indikator, Nilai, Satuan, Kelompok, Sumber</code></p>
+              <input id="stat-batch-file" type="file" accept=".xlsx,.xls,.csv" class="text-body-md">
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm">
+            <h2 class="font-title text-title-md mb-4">Daftar Indikator Statistik</h2>
+            <div id="stat-admin-list" class="flex flex-col gap-2.5"></div>
+          </div>
+        </section>
+
+        <!-- TAB 10: LAYANAN -->
+        <section id="tab-layanan" class="admin-tab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form id="service-form" class="lg:col-span-5 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-3 h-fit">
+            <h2 class="font-title text-title-md">Tambah / Edit Layanan</h2>
+            <input type="hidden" id="srv-id">
+            <input type="hidden" id="srv-file-id">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Nama Layanan *</span><input id="srv-nama" type="text" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Deskripsi *</span><textarea id="srv-deskripsi" rows="2" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Ikon Lucide</span><input id="srv-ikon" type="text" value="headset" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Urutan</span><input id="srv-urutan" type="number" min="1" value="1" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Status</span><select id="srv-aktif" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"><option value="true">Tampil</option><option value="false">Sembunyi</option></select></label>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Info Pelayanan</span><textarea id="srv-info" rows="2" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Link Layanan</span><input id="srv-link" type="text" placeholder="../buku-tamu/BukuTamuDigital.html" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Gambar Layanan (Opsional)</span><input id="srv-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="text-body-md"></label>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Simpan Layanan</button>
+              <button type="button" id="srv-reset-btn" class="px-4 py-2.5 rounded-md border border-outline-variant font-label text-label-md">Batal</button>
+            </div>
+          </form>
+          <div class="lg:col-span-7 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm">
+            <h2 class="font-title text-title-md mb-4">Daftar Layanan Publik</h2>
+            <div id="srv-list" class="flex flex-col gap-3"></div>
+          </div>
+        </section>
+
+        <!-- TAB 11: PENGATURAN WEBSITE -->
+        <section id="tab-pengaturan" class="admin-tab hidden bg-surface rounded-lg border border-outline-variant p-6 shadow-sm">
+          <form id="settings-form" class="flex flex-col gap-4 max-w-3xl">
+            <h2 class="font-title text-title-lg">Pengaturan Website &amp; Informasi Kontak Resmi</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Nama Instansi</span><input id="set-instansi" type="text" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Jam Layanan</span><input id="set-jam" type="text" placeholder="Senin–Jumat, 08.00–15.30 WIB" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Nomor Telepon</span><input id="set-telepon" type="text" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Email Resmi</span><input id="set-email" type="email" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Alamat Kantor</span><textarea id="set-alamat" rows="2" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Link Instagram</span><input id="set-ig" type="url" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Link YouTube</span><input id="set-yt" type="url" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md">Link Website Resmi</span><input id="set-web" type="url" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Teks Hero Badge</span><input id="set-hero-badge" type="text" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Teks Judul Hero</span><input id="set-hero-title" type="text" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Teks Subjudul Hero</span><input id="set-hero-subtitle" type="text" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Teks Footer</span><input id="set-footer" type="text" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+            <div class="pt-2"><button type="submit" class="px-6 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Simpan Pengaturan</button></div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS FOR GUESTBOOK DETAIL / EDIT / CONFIRM DELETE -->
+  <div id="gb-detail-modal" class="hidden fixed inset-0 z-50 bg-dark-text/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-surface rounded-xl border border-outline-variant max-w-lg w-full p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex justify-between items-center"><h3 class="font-headline text-headline-md">Detail Kunjungan</h3><button type="button" data-close="gb-detail-modal" class="p-1.5 rounded-md border border-outline-variant"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+      <div id="gb-detail-body" class="flex flex-col gap-2 text-body-md"></div>
+    </div>
+  </div>
+
+  <div id="gb-edit-modal" class="hidden fixed inset-0 z-50 bg-dark-text/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <form id="gb-edit-form" class="bg-surface rounded-xl border border-outline-variant max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl flex flex-col gap-3">
+      <div class="flex justify-between items-center"><h3 class="font-headline text-headline-md">Edit Data Kunjungan #<span id="gb-edit-no-lbl"></span></h3><button type="button" data-close="gb-edit-modal" class="p-1.5 rounded-md border border-outline-variant"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+      <input type="hidden" id="gb-edit-nomor">
+      <label class="flex flex-col gap-1"><span class="font-label text-label-md">Nama Lengkap *</span><input id="gb-edit-nama" type="text" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Jenis Kelamin *</span><select id="gb-edit-gender" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Instansi *</span><input id="gb-edit-instansi" type="text" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Nomor HP *</span><input id="gb-edit-hp" type="tel" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Email *</span><input id="gb-edit-email" type="email" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+      </div>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-md">Alamat</span><input id="gb-edit-alamat" type="text" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-md">Tujuan Kunjungan *</span>
+        <select id="gb-edit-tujuan" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+          <option value="Konsultasi Statistik">Konsultasi Statistik</option><option value="Permintaan Data">Permintaan Data</option><option value="Koordinasi">Koordinasi</option><option value="Kunjungan Kerja">Kunjungan Kerja</option><option value="Keperluan Administrasi">Keperluan Administrasi</option><option value="Lainnya">Lainnya</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-md">Keterangan *</span><textarea id="gb-edit-ket" rows="2" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+      <div class="flex justify-end gap-2 pt-2"><button type="button" data-close="gb-edit-modal" class="px-4 py-2 rounded-md border border-outline-variant">Batal</button><button type="submit" class="px-5 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg">Simpan</button></div>
+    </form>
+  </div>
+
+  <div id="gb-signature-modal" class="hidden fixed inset-0 z-50 bg-dark-text/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-surface rounded-xl border border-outline-variant max-w-md w-full p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="font-headline text-headline-md">Tanda Tangan Pengunjung</h3>
+          <p id="gb-sig-caption" class="font-label text-label-md text-on-surface-variant mt-0.5">—</p>
+        </div>
+        <button type="button" data-close="gb-signature-modal" class="p-1.5 rounded-md border border-outline-variant hover:bg-surface-container"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="gb-sig-stage" class="min-h-44 rounded-lg border border-outline-variant bg-white flex items-center justify-center p-4 overflow-hidden text-body-md text-on-surface-variant">
+        Memuat tanda tangan...
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm-delete-modal" class="hidden fixed inset-0 z-50 bg-dark-text/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-surface rounded-xl border border-outline-variant max-w-sm w-full p-6 shadow-xl flex flex-col gap-4">
+      <h3 class="font-headline text-headline-md text-error">Konfirmasi Hapus</h3>
+      <p id="confirm-delete-text" class="text-body-md text-on-surface-variant">Apakah Anda yakin ingin menghapus data ini?</p>
+      <div class="flex justify-end gap-2"><button type="button" data-close="confirm-delete-modal" class="px-4 py-2 rounded-md border border-outline-variant">Batal</button><button id="confirm-delete-ok" type="button" class="px-4 py-2 rounded-md bg-error text-on-error font-label text-label-lg">Hapus</button></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js?v=20261209"></script>
+  <script src="../assets/js/api.js?v=20261209"></script>
+  <script src="../assets/js/shared-shell.js?v=20261209"></script>
+  <script src="../assets/js/admin-dashboard.js?v=20261209"></script>
+</body>
+</html>
